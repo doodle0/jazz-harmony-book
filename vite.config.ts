@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { defineConfig } from 'vitest/config';
 import { mdsvex } from 'mdsvex';
 import tailwindcss from '@tailwindcss/vite';
