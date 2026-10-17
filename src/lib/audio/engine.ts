@@ -9,13 +9,13 @@ import type { Inst, Sequence } from './types';
 type SoundfontInstance = ReturnType<typeof Soundfont>;
 
 const INSTRUMENTS: Record<Inst, { name: string; volume: number }> = {
-	piano: { name: 'acoustic_grand_piano', volume: 95 },
-	bass: { name: 'acoustic_bass', volume: 110 },
+	piano: { name: 'acoustic_grand_piano', volume: 127 },
+	bass: { name: 'acoustic_bass', volume: 127 },
 	guitar: { name: 'acoustic_guitar_nylon', volume: 105 },
 	vibes: { name: 'vibraphone', volume: 90 },
 	epiano: { name: 'electric_piano_1', volume: 100 },
 	organ: { name: 'drawbar_organ', volume: 72 },
-	ebass: { name: 'electric_bass_finger', volume: 108 },
+	ebass: { name: 'electric_bass_finger', volume: 80 },
 	eguitar: { name: 'electric_guitar_muted', volume: 100 },
 	sax: { name: 'alto_sax', volume: 92 },
 	brass: { name: 'brass_section', volume: 88 }

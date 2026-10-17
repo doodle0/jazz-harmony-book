@@ -30,7 +30,7 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | Voicing Gallery | ⬜ | |
 | Chord Characters | ⬜ | |
 | ★ Same Song, Any Key | ✅ | 5 examples |
-| ★ Why V7 Pulls | ✅ | 5 examples; "V7에서 멈추기" hold |
+| ★ Why V7 Pulls | ✅ | 5 examples; "V7에서 멈추기" hold; the 3rd and 7th glide to 1 and 3 on the V7 → I change, and "해결 보기" replays it |
 | Home-Away-Home Journey | ✅ | Ch.1 (4 trips incl. a blues) and ch.6 (4 detours: inn, neighbour's door, dimmed light, back door). Walker follows the music; the slider steps through by hand |
 | ★ ii-V-I Voicing Explorer | ✅ | Two instances in ch.1: root-position shells (1-3-7 / 1-7-3, with bass) and four-note rootless. A / B / A·B·A / B·A·B, form badge, ø7 ninth toggle, voice-leading ladder. Leads by step in all 12 keys (tested) |
 | Guide-tone line | ⬜ | |
@@ -40,7 +40,7 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | How Many Keys | ⬜ | |
 | Tension Builder | ⬜ | |
 | Lydian/Dorian chord | 🟡 | Inline `<Hear>` only |
-| Three Minors | ✅ | Natural / harmonic / melodic iv – V – i, raised notes highlighted, vibes run over the V bar, 5 examples |
+| Three Minors | ✅ | Natural / harmonic / melodic ii – V – i (iiø7 v-7 i-7 / iiø7 V7(♭9, ♭13) i-Δ7 / ii-7 V7(9, ♭13) i-6) in rootless A/B forms with colour tones kept in the scale, raised notes highlighted, vibes run from the "and" of 1 of the V bar landing on i, 4 examples |
 | ★ Dominant Palette | ✅ | 7 scales, tension meter, vibes run |
 | Scale Family Tree | ⬜ | |
 | Tritone Twins | ✅ | Two views kept apart: twins on V / subV (one melodic minor), and same-root splicing into whole tone and half-whole |
@@ -76,6 +76,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - ✅ Automatic checks: every example set, every chapter `<Hear>` progression, every quiz sound and every progression a widget builds in code plays in all 12 keys and displays in lecture notation (231 tests); every set has at most 5 examples; journey steps match their chords
 - ✅ Voicing engine voices the whole progression at once (shortest path over every chord's placements) with low-interval-limit penalties, so a guide-tone line can't run out of register partway through
 - ✅ Two-hand "spread" voicing (root-shell-pretty: bass has the root, LH 3 and 7, RH 9/13/5 and written tensions); the default for settings-driven playback (설정 → 두 손)
+- ✅ A bare V7 resolving down a fifth to a minor chord (V7 → i, V7/ii, V7/vi …) is voiced with ♭9 and ♭13; the symbol stays as written, and any written tension turns this off
 - ✅ Drop 2 voicing style, diatonic scale stacks (`scaleStack`: fourths, So What) and 6th-diminished block chords (in the harmonizer)
 - ✅ Melody lines as key degrees (`src/lib/music/line.ts`), used by the bebop widgets; alto sax and brass section instruments
 - ⬜ Voicing styles still missing: upper structure; a quartal style for whole progressions

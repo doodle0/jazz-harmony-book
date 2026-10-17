@@ -32,6 +32,7 @@ The author's rulings on the book. These override the plan (`docs/plan.md`) where
 ## Notation
 
 - Multiple tensions in a chord symbol are separated by commas: G7(♭9, ♭13), CΔ7(9, ♯11, 13). `format.ts` emits this; prose, JSON and tension-list table cells follow it. Scale formulas and chord-tone lists stay space-separated (1 3 5 ♭7). (2026-10-14)
+- A plain V7 that resolves to a minor chord is voiced with ♭9 and ♭13 by default; the symbol stays as written. Written tensions override this. (2026-10-18)
 - "음도" means scale degree (e.g. "남은 음도 2 4 6"); it is not a typo. (2026-10-14)
 
 ## Design

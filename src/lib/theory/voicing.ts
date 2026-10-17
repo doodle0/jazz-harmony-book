@@ -33,6 +33,9 @@ export interface VoiceOptions {
 	high?: number;
 	/** 'spread': highest note the right hand may reach */
 	top?: number;
+	/** Keep unwritten colour tones inside this scale (degrees from its tonic): a 9th or 13th
+	 *  outside it moves to an in-scale ♭9 / ♯9 / ♭13 on a dominant, or is left out */
+	scale?: { tonic: Pitch; degrees: string[] };
 }
 
 const has = (c: Chord, t: string) => c.tensions.includes(t);
@@ -91,6 +94,19 @@ function slot(c: Chord, s: string, opts: VoiceOptions): string | null {
 	}
 }
 
+/** A slot's degree moved into opts.scale; chord tones and written tensions stay as they are. */
+function fitScale(c: Chord, d: string | null, opts: VoiceOptions): string | null {
+	const sc = opts.scale;
+	if (!sc || !d || CHORD_TONES[c.quality].includes(d) || c.tensions.includes(d)) return d;
+	const pcs = new Set(sc.degrees.map((x) => pc(transpose(sc.tonic, degreeInterval(x)))));
+	const ok = (x: string) => pcs.has(pc(transpose(c.root, degreeInterval(x))));
+	if (ok(d)) return d;
+	// ♭9 and ♭13 are colours on a dominant, avoid notes elsewhere
+	const alts: Record<string, string[]> = c.quality === 'dom7' ? { '9': ['b9', '#9'], '13': ['b13'] } : {};
+	for (const a of alts[d] ?? []) if (ok(a)) return a;
+	return null;
+}
+
 /** Bottom-up slot lists for each form. */
 function forms(q: Quality): { A: string[]; B: string[] } {
 	switch (q) {
@@ -143,7 +159,7 @@ function slotsFor(c: Chord, style: VoicingStyle, form: 'A' | 'B', opts: VoiceOpt
  */
 function degreesFor(c: Chord, style: VoicingStyle, form: 'A' | 'B', opts: VoiceOptions): string[] {
 	const degrees = slotsFor(c, style, form, opts)
-		.map((s) => slot(c, s, opts))
+		.map((s) => fitScale(c, slot(c, s, opts), opts))
 		.filter((d): d is string => !!d);
 	if (style === 'shell' || CHORD_TONE_STYLES.includes(style) || opts.family === 'shell' || c.quality === 'alt7') return degrees;
 	const semis = (d: string) => degreeInterval(d).semis;
@@ -235,7 +251,7 @@ function spreadCandidates(c: Chord, opts: VoiceOptions): VoicedNote[][] {
 		if (d && ![...lhDegrees, ...rh].some((x) => semis(x) === semis(d))) rh.push(d);
 	};
 	// 7alt's tensions are implied, not written, so its degrees go in as they are
-	for (const s of prettyDegrees(c, opts)) add(c.quality === 'alt7' ? s : slot(c, s, opts));
+	for (const s of prettyDegrees(c, opts)) add(c.quality === 'alt7' ? s : fitScale(c, slot(c, s, opts), opts));
 	if (c.quality !== 'alt7') for (const t of c.tensions) if (!(c.quality === 'halfDim7' && /9$/.test(t))) add(t);
 
 	const out: VoicedNote[][] = [];
@@ -252,6 +268,26 @@ function spreadCandidates(c: Chord, opts: VoiceOptions): VoicedNote[][] {
 		}
 	}
 	return out;
+}
+
+// ---- minor-key dominants -------------------------------------------------------
+
+const MINOR_TARGETS: Quality[] = ['min', 'min7', 'min6', 'minMaj7'];
+
+/**
+ * A plain V7 that resolves down a fifth to a minor chord takes ♭9 and ♭13 (the minor
+ * key's own notes) where it would otherwise get 9 and 13: G7 → C-7 sounds G7(♭9, ♭13).
+ * Only a bare V7 changes: any written tension is a deliberate choice (V7(♭13) is the
+ * melodic-minor V with its ♮9). The next chord is the next *different* one, so
+ * G7 | G7 | C- voices both bars alike.
+ */
+function minorDominants(chords: Chord[]): Chord[] {
+	return chords.map((c, i) => {
+		if (c.quality !== 'dom7' || c.tensions.length) return c;
+		const next = chords.slice(i + 1).find((n) => JSON.stringify(n) !== JSON.stringify(c));
+		if (!next || !MINOR_TARGETS.includes(next.quality) || (pc(next.root) - pc(c.root) + 12) % 12 !== 5) return c;
+		return { ...c, tensions: ['b9', 'b13'] };
+	});
 }
 
 // ---- choosing among placements -------------------------------------------------
@@ -292,6 +328,20 @@ function distance(a: VoicedNote[], b: VoicedNote[], rootWeight = 1): number {
 	return d + Math.abs(avg(x) - avg(y));
 }
 
+/**
+ * The tritone of a V7 resolving up a fourth, as close-position styles must play it: the
+ * 3rd steps up to the new root, the 7th down to the new 3rd (G7 → C: B → C, F → E or E♭).
+ * Without this, the shortest path into I6 can take the 3rd down to the 6th instead.
+ */
+function unresolved(from: Chord, a: VoicedNote[], to: Chord, b: VoicedNote[]): number {
+	if (!['dom7', 'alt7', 'aug7'].includes(from.quality) || (pc(to.root) - pc(from.root) + 12) % 12 !== 5) return 0;
+	const at = (v: VoicedNote[], d: RegExp) => v.filter((n) => d.test(n.degree)).map((n) => n.midi);
+	let miss = 0;
+	for (const m of at(a, /^3$/)) if (!at(b, /^1$/).includes(m + 1)) miss++;
+	for (const m of at(a, /^b7$/)) if (!at(b, /^b?3$/).some((t) => t < m && t >= m - 2)) miss++;
+	return miss;
+}
+
 interface Candidate {
 	v: VoicedNote[];
 	form: 'A' | 'B';
@@ -311,6 +361,7 @@ interface Candidate {
  * that drifts down by step through a ii-V-I starts high enough to stay smooth, in any key.
  */
 export function voiceProgression(chords: Chord[], style: VoicingStyle, opts: VoiceOptions = {}): Voicing[] {
+	chords = minorDominants(chords);
 	const spread = style === 'spread' && opts.family !== 'shell';
 	const shell = style === 'shell' || (opts.family === 'shell' && !CHORD_TONE_STYLES.includes(style));
 	const low = opts.low ?? 48;
@@ -360,6 +411,7 @@ export function voiceProgression(chords: Chord[], style: VoicingStyle, opts: Voi
 
 	// shortest path: cost[i][k] = own + min over j of cost[i-1][j] + distance(j, k)
 	const rootWeight = shell ? 0.25 : 1;
+	const resolves = CHORD_TONE_STYLES.includes(style);
 	let cost = layers[0].map((c) => c.own);
 	const back: number[][] = [[]];
 	for (let i = 1; i < layers.length; i++) {
@@ -370,7 +422,7 @@ export function voiceProgression(chords: Chord[], style: VoicingStyle, opts: Voi
 			let best = Infinity;
 			let arg = 0;
 			prev.forEach((p, j) => {
-				const s = cost[j] + distance(p.v, cand.v, rootWeight);
+				const s = cost[j] + distance(p.v, cand.v, rootWeight) + (resolves ? 8 * unresolved(chords[i - 1], p.v, chords[i], cand.v) : 0);
 				if (s < best) [best, arg] = [s, j];
 			});
 			next.push(best + cand.own);

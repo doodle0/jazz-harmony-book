@@ -17,7 +17,7 @@ interface SettingsData {
 
 const KEY = 'jhb:settings';
 const DEFAULTS: SettingsData = {
-	volume: 0.8,
+	volume: 1,
 	labels: 'degree',
 	staff: false,
 	voicing: 'spread',

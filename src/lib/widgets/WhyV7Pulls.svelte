@@ -1,6 +1,7 @@
 <script lang="ts">
 	// ★ Why V7 pulls (guide §1): A/B of V → I vs V7 → I. The tritone (3rd + 7th of V7)
-	// glows on the piano, then resolves: 3rd up a half step, 7th down a half step.
+	// glows on the piano, then resolves: 3rd up a half step, 7th down a half step. On the
+	// V7 → I change both marks glide to their new keys; "해결 보기" shows it on its own.
 	import data from '#lib/data/examples/why-v7.json';
 	import WidgetCard from '#lib/components/WidgetCard.svelte';
 	import PianoKeys, { type KeyMark } from '#lib/components/PianoKeys.svelte';
@@ -14,8 +15,7 @@
 	import { settings } from '#lib/stores/settings.svelte.ts';
 	import { parseKey } from '#lib/theory/progression.ts';
 	import { noteLabel } from '#lib/theory/labels.ts';
-	import { degreeInterval, noteName, solfege, transpose } from '#lib/theory/pitch.ts';
-	import { Hand } from '@lucide/svelte';
+	import { Hand, MoveRight } from '@lucide/svelte';
 
 	const id = $props.id();
 	const deck = new Deck(data.examples as Example[]);
@@ -24,12 +24,15 @@
 
 	let variant = $state<'V' | 'V7'>('V7');
 	let holding = $state(false);
+	/** chord index shown by the "해결 보기" demo, or -1 */
+	let demo = $state(-1);
+	let demoTimer: ReturnType<typeof setTimeout> | undefined;
 
 	let ex = $derived(deck.current);
 	let key = $derived(player.keyFor(id, parseKey(ex.key), ex.id));
 	let arranged = $derived(arrange(ex, { key, variant, voiceOptions }));
 	let playing = $derived(player.isPlaying(id));
-	let shown = $derived(playing && player.mark >= 0 ? player.mark : holding ? 0 : -1);
+	let shown = $derived(playing && player.mark >= 0 ? player.mark : demo >= 0 ? demo : holding ? 0 : -1);
 	let current = $derived(shown >= 0 ? arranged.chords[shown] : arranged.chords[0]);
 	let isTonic = $derived(current.roman.startsWith('I'));
 
@@ -48,19 +51,38 @@
 		return out;
 	});
 
-	// B → C and F → E, in the current key
-	let resolution = $derived.by(() => {
-		const V = transpose(key.tonic, degreeInterval('5'));
-		const third = transpose(V, degreeInterval('3'));
-		const seventh = transpose(V, degreeInterval('b7'));
-		const tonic = key.tonic;
-		const tonicThird = transpose(key.tonic, degreeInterval('3'));
-		const fmt = (p: typeof V) => `${noteName(p)}(${solfege(p, key.tonic)})`;
-		return [
-			{ from: fmt(third), to: fmt(tonic), dir: '↗' },
-			{ from: fmt(seventh), to: fmt(tonicThird), dir: '↘' }
-		];
+	/** the first V7 → I change: its chord index on the tonic side */
+	let landing = $derived(arranged.chords.findIndex((c, i) => i > 0 && c.roman.startsWith('I') && !arranged.chords[i - 1].roman.startsWith('I')));
+
+	// on the V7 → I change, the 3rd slides up to the root and the 7th down to the 3rd (B → C, F → E)
+	let glides = $derived.by(() => {
+		if (variant !== 'V7' || shown <= 0 || shown !== landing) return [];
+		const from = arranged.voicings[shown - 1].notes;
+		const to = arranged.voicings[shown].notes;
+		const out: { from: number; to: number }[] = [];
+		for (const [a, b] of [['3', '1'], ['b7', '3']]) {
+			const n = from.find((x) => x.degree === a);
+			const t = n && to.find((x) => x.degree === b && Math.abs(x.midi - n.midi) <= 2);
+			if (n && t) out.push({ from: n.midi, to: t.midi });
+		}
+		return out;
 	});
+
+	/** V7, then the tonic with the glide, without the band */
+	function showResolution() {
+		if (playing) player.stop();
+		holding = false;
+		clearTimeout(demoTimer);
+		const v = Math.max(0, landing - 1);
+		demo = v;
+		player.tap('piano', arranged.voicings[v].notes.map((n) => n.midi), 1.1);
+		demoTimer = setTimeout(() => {
+			demo = landing;
+			player.tap('piano', arranged.voicings[landing].notes.map((n) => n.midi), 1.8);
+			demoTimer = setTimeout(() => (demo = -1), 2600);
+		}, 1200);
+	}
+	$effect(() => () => clearTimeout(demoTimer));
 
 	function source() {
 		return exampleSource(id, ex, { variant, voiceOptions });
@@ -68,6 +90,7 @@
 
 	function toggle() {
 		holding = false;
+		demo = -1;
 		if (playing) player.stop();
 		else player.play(source());
 	}
@@ -75,11 +98,13 @@
 	function pick(v: 'V' | 'V7') {
 		variant = v;
 		holding = false;
+		demo = -1;
 		player.update(source());
 	}
 
 	function hold() {
 		holding = true;
+		demo = -1;
 		// hold whichever dominant is selected, so the keyboard and the sound agree
 		const held: Example = { ...ex, style: 'pad', prog: `${variant} | %`, variants: undefined };
 		player.play({ ...exampleSource(id, held, { voiceOptions }), title: `${variant}에서 멈추기…` }, { loop: false });
@@ -88,6 +113,7 @@
 	function shuffle() {
 		const wasPlaying = playing;
 		holding = false;
+		demo = -1;
 		deck.next();
 		if (wasPlaying) player.play(source());
 	}
@@ -110,30 +136,21 @@
 			]}
 			onchange={pick}
 		/>
-		<span class="font-display text-3xl" class:animate-[wiggle_0.5s_ease_infinite]={!isTonic && variant === 'V7' && (playing || holding)}>
-			{isTonic && playing ? '🏠' : variant === 'V7' ? '😬' : '🙂'}
+		<span class="font-display text-3xl" class:animate-[wiggle_0.5s_ease_infinite]={!isTonic && variant === 'V7' && (playing || holding || demo >= 0)}>
+			{isTonic && (playing || demo >= 0) ? '🏠' : variant === 'V7' ? '😬' : '🙂'}
 		</span>
 	</div>
 
 	<ChordStrip chords={arranged.chords} active={playing ? player.mark : -1} />
 
 	<div class="mt-3">
-		<PianoKeys low={52} high={76} {marks} onTap={(m) => player.tap('piano', [m])} />
+		<PianoKeys low={52} high={76} {marks} {glides} onTap={(m) => player.tap('piano', [m])} />
 	</div>
 
-	{#if variant === 'V7'}
-		<div class="mt-3 flex flex-wrap gap-2 text-sm">
-			{#each resolution as r (r.from)}
-				<span
-					class="rounded-full border-2 border-ink px-3 py-1 font-bold transition-colors"
-					style:background={isTonic && playing ? 'var(--mustard)' : 'var(--paper-2)'}
-				>
-					{r.from}
-					{r.dir}
-					{r.to}
-				</span>
-			{/each}
-		</div>
+	{#if variant === 'V7' && landing > 0}
+		<button type="button" class="btn mt-3 text-sm" style:background="var(--mustard)" onclick={showResolution}>
+			<MoveRight size={16} /> 해결 보기
+		</button>
 	{/if}
 
 	{#snippet controls()}

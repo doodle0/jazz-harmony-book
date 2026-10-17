@@ -530,7 +530,7 @@ This is the densest chapter (rule 9).
   - Name the root in the splice sentence: the lower half of one scale plus the upper half of the other works for **the same root** (C Lydian dominant + C altered), not for the tritone pair.
   - "도미넌트에서 내추럴 11은 항상 기피음" gets "(sus 코드 제외, §7)".
   - Move the 전위 등식 (ø7 = -6, -7 = 6) to ch.4, where they are first used, or link to them from ch.4.
-- **Three Minors** (built): natural / harmonic / melodic, each with its iv–V–i cadence; raised notes highlighted. 📝 The harmonic variant must end on `i-Δ7` (or the text must say only V borrows the raised 7th) so the widget, its highlight and the melodic-minor text agree.
+- **Three Minors** (built): natural / harmonic / melodic, each with its ii–V–i cadence in rootless A/B forms, colour tones from the scale (melodic ends on i-6 for the ♮6); raised notes highlighted. 📝 The harmonic variant must end on `i-Δ7` (or the text must say only V borrows the raised 7th) so the widget, its highlight and the melodic-minor text agree.
 - ★ **Dominant Palette** (built):
   - A fixed loop of `ii – V7 – I` (or to minor).
   - The reader picks one of 7 dominant scales for the V7; the voicing and a short scale run change to match.

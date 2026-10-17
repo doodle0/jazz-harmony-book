@@ -145,6 +145,24 @@ describe('voicing', () => {
 		expect(names(v[2].notes)).toBe('B♭ D E♭ G');
 		expect(names(v[0].notes)).toBe('C F A♭');
 	});
+	it('voices a plain V7 before a minor chord with ♭9 and ♭13', () => {
+		const v = voiceProgression(['Dø7', 'G7', 'G7', 'C-7'].map(parseChord), 'alternate', { startForm: 'B' });
+		expect(names(v[1].notes)).toBe('B E♭ F A♭');
+		expect(names(v[2].notes)).toBe('B E♭ F A♭');
+		// a major target, written tensions and a non-resolving dominant stay as they were
+		expect(names(voiceProgression(['G7', 'CΔ7'].map(parseChord), 'A')[0].notes)).toBe('B E F A');
+		expect(names(voiceProgression(['G13', 'C-7'].map(parseChord), 'A')[0].notes)).toBe('B E F A');
+		expect(names(voiceProgression(['G7(b13)', 'C-7'].map(parseChord), 'A')[0].notes)).toBe('B E♭ F A');
+		expect(names(voiceProgression(['G7', 'D-7'].map(parseChord), 'A')[0].notes)).toBe('B E F A');
+	});
+	it('keeps unwritten colour tones in a given scale', () => {
+		const tonic = parseChord('C').root;
+		const nat = { startForm: 'B' as const, scale: { tonic, degrees: ['1', '2', 'b3', '4', '5', 'b6', 'b7'] } };
+		const v = voiceProgression(['Dø7', 'G-7', 'C-7'].map(parseChord), 'alternate', nat);
+		expect(v.map((x) => names(x.notes))).toEqual(['C F A♭', 'B♭ D F', 'B♭ D E♭ G']);
+		const mel = { scale: { tonic, degrees: ['1', '2', 'b3', '4', '5', '6', '7'] } };
+		expect(names(voiceProgression([parseChord('G7')], 'A', mel)[0].notes)).toBe('B E♭ F A');
+	});
 	it('every voice moves by step or less in the major ii-V-I', () => {
 		const v = voiceProgression(['D-7', 'G7', 'CΔ7'].map(parseChord), 'alternate');
 		for (let i = 1; i < v.length; i++) {
