@@ -3,13 +3,15 @@
 	// as a path. Each chord is a step at a height that shows how far from home it feels;
 	// the walker follows the music, and the slider lets the reader step through by hand
 	// (each step plays its chord). Ch.6 adds detours: an inn, the neighbour's door,
-	// dimmed lights and the back door.
+	// dimmed lights and the back door. Each trip is a lesson of its own, so the trips are
+	// tabs; examples sharing a `tab` are that trip in other styles, reached with 🎲 다른 예시.
 	import { untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 	import WidgetCard from '#lib/components/WidgetCard.svelte';
 	import HearButton from '#lib/components/HearButton.svelte';
 	import ShuffleButton from '#lib/components/ShuffleButton.svelte';
+	import Segmented from '#lib/components/Segmented.svelte';
 	import { Deck, exampleSource } from '#lib/music/deck.svelte.ts';
 	import { arrange, type Example } from '#lib/music/example.ts';
 	import { player } from '#lib/stores/player.svelte.ts';
@@ -19,6 +21,8 @@
 
 	type Place = 'home' | 'road' | 'door' | 'away' | 'inn' | 'neighbor' | 'dim' | 'back';
 	interface JourneyExample extends Example {
+		/** the trip's tab name (default: the title); examples sharing it form that tab's 🎲 deck */
+		tab?: string;
 		steps: { place: Place; say: string }[];
 	}
 	interface JourneySet {
@@ -39,7 +43,15 @@
 	const ICON: Partial<Record<Place, string>> = { home: '🏠', inn: '🏡', neighbor: '🚪', dim: '🌙', back: '🔑' };
 
 	const id = $props.id();
-	const deck = new Deck(data.examples);
+	// one deck per tab, in the set's order
+	const decks = new Map<string, Deck>();
+	for (const e of data.examples) {
+		const t = e.tab ?? e.title;
+		if (!decks.has(t)) decks.set(t, new Deck(data.examples.filter((x) => (x.tab ?? x.title) === t)));
+	}
+	const tabs = [...decks.keys()];
+	let tab = $state(tabs[0]);
+	let deck = $derived(decks.get(tab)!);
 	let ex = $derived(deck.current as JourneyExample);
 	let key = $derived(player.keyFor(id, parseKey(ex.key), ex.id));
 	let arranged = $derived(arrange(ex, { key, voicing: settings.voicing }));
@@ -81,12 +93,28 @@
 		player.tap('bass', [bassMidi(arranged.chords[i].chord, 36)], 1.6, 0.7);
 	}
 
+	function pick(t: string) {
+		const was = playing;
+		tab = t;
+		picked = 0;
+		if (was) player.play(source(), { loop: false });
+	}
+
+	function shuffle() {
+		const was = playing;
+		deck.next();
+		if (was) player.play(source(), { loop: false });
+	}
+
 	function source() {
 		return exampleSource(id, ex, { voicing: settings.voicing });
 	}
 </script>
 
 <WidgetCard title={data.title} kicker="코드 진행은 여행이다" color="var(--leaf)" example={ex} summary={data.summary}>
+	<div class="mb-3">
+		<Segmented label="경로" size="sm" value={tab} onchange={pick} options={tabs.map((t) => ({ value: t, label: t, color: 'var(--leaf)' }))} />
+	</div>
 	<svg viewBox="0 0 {W} {H}" class="w-full rounded-2xl border-2 border-ink bg-paper-2" role="img" aria-label="{ex.title}: 집에서 출발해 돌아오는 길">
 		<path d={path} fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.45" />
 		{#each points as p, i (i)}
@@ -123,14 +151,6 @@
 
 	{#snippet controls()}
 		<HearButton {playing} loading={player.loading && player.isActive(id)} onclick={() => (playing ? player.stop() : player.play(source(), { loop: false }))} />
-		<ShuffleButton
-			onclick={() => {
-				const was = playing;
-				deck.next();
-				picked = 0;
-				if (was) player.play(source(), { loop: false });
-			}}
-			count={deck.label}
-		/>
+		{#if deck.examples.length > 1}<ShuffleButton onclick={shuffle} count={deck.label} />{/if}
 	{/snippet}
 </WidgetCard>

@@ -1,0 +1,117 @@
+{
+	"concept": "minor-v7",
+	"title": "마이너에서 V7을 쓰는 이유",
+	"summary": "내추럴 마이너의 v-7에는 트라이톤이 없어 i로 끌리지 않습니다. 7음을 반음 올린 V7과 바꿔 들어 보세요.",
+	"examples": [
+		{
+			"id": "minor-v7-ballad",
+			"title": "발라드",
+			"style": "ballad",
+			"key": "C-",
+			"tempo": 70,
+			"variants": {
+				"A": {
+					"label": "v-7 (건조함)",
+					"prog": "iiø7 | v-7 | i-7 | %"
+				},
+				"B": {
+					"label": "V7 (끌림)",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-7 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "minor-v7-swing",
+			"title": "미디엄 스윙",
+			"style": "swing",
+			"key": "C-",
+			"tempo": 132,
+			"variants": {
+				"A": {
+					"label": "v-7 (건조함)",
+					"prog": "iiø7 | v-7 | i-7 | %"
+				},
+				"B": {
+					"label": "V7 (끌림)",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-7 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "minor-v7-bossa",
+			"title": "보사노바",
+			"style": "bossa",
+			"key": "C-",
+			"tempo": 128,
+			"variants": {
+				"A": {
+					"label": "v-7 (건조함)",
+					"prog": "iiø7 | v-7 | i-7 | %"
+				},
+				"B": {
+					"label": "V7 (끌림)",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-7 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "minor-v7-waltz",
+			"title": "재즈 왈츠",
+			"style": "waltz",
+			"key": "C-",
+			"tempo": 160,
+			"variants": {
+				"A": {
+					"label": "v-7 (건조함)",
+					"prog": "iiø7 | v-7 | i-7 | %"
+				},
+				"B": {
+					"label": "V7 (끌림)",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-7 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "minor-v7-latin",
+			"title": "아프로-쿠반",
+			"style": "latin",
+			"key": "C-",
+			"tempo": 180,
+			"variants": {
+				"A": {
+					"label": "v-7 (건조함)",
+					"prog": "iiø7 | v-7 | i-7 | %"
+				},
+				"B": {
+					"label": "V7 (끌림)",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-7 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		}
+	]
+}

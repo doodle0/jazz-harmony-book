@@ -31,7 +31,7 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | Chord Characters | ⬜ | |
 | ★ Same Song, Any Key | ✅ | 5 examples |
 | ★ Why V7 Pulls | ✅ | 5 examples; "V7에서 멈추기" hold; the 3rd and 7th glide to 1 and 3 on the V7 → I change, and "해결 보기" replays it |
-| Home-Away-Home Journey | ✅ | Ch.1 (4 trips incl. a blues) and ch.6 (4 detours: inn, neighbour's door, dimmed light, back door). Walker follows the music; the slider steps through by hand |
+| Home-Away-Home Journey | ✅ | Ch.1 (3 trips: classical cadence in triads with close voicing, jazz ii-V-I, jazz turnaround; the blues trip was dropped 2026-12-12) and ch.6 (4 detours: inn, neighbour's door, dimmed light, back door). Walker follows the music; the slider steps through by hand. The trips are tabs; in ch.1 🎲 plays the same trip in other styles (3–4 each), ch.6 has one example per trip so 🎲 is hidden (2026-12-12) |
 | ★ ii-V-I Voicing Explorer | ✅ | Two instances in ch.1: root-position shells (1-3-7 / 1-7-3, with bass) and four-note rootless. A / B / A·B·A / B·A·B, form badge, ø7 ninth toggle, voice-leading ladder. Leads by step in all 12 keys (tested) |
 | Guide-tone line | ⬜ | |
 | ★ Mode Brightness Slider | ✅ | Circle of fifths, the changed note's mark glides to its new key; only the 특징음 is highlighted in the degree boxes. Shuffle examples are generic vamps, not the plan's per-mode settings yet. |
@@ -67,7 +67,7 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | Glossary (ch.10) | ⏸ | New from the audit: Korean ↔ English terms |
 | Free-play Lab (`/lab`) | ⬜ | |
 
-Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices in chapters 5–6 and the ch.7 "functional vs modal" comparison (secondary dominant, sharp-four walkdown, dim substitution, tonicization, tritone sub, extended dominants, iii–♭III, chromatic ii-V, deceptive, modal interchange, backdoor), with 3–4 examples each in different styles. Also `<Hear>`, an inline listening pill used 33 times in the chapters.
+Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices in chapters 5–6 and the ch.7 "functional vs modal" comparison (secondary dominant, sharp-four walkdown, dim substitution, tonicization, tritone sub, extended dominants, iii–♭III, chromatic ii-V, deceptive, modal interchange, backdoor), with 3–4 examples each in different styles. Ch.1 has one more (2026-12-12): v-7 vs V7 in minor, one progression in 5 styles, so the dice changes only the style. `ListenCard` (2026-12-12), progressions as chord strips with a ▶ each, is used for ch.1 major vs minor ii-V (same 5-style setup). Also `<Hear>`, an inline listening pill used 26 times in the chapters.
 
 ## Engine and content
 
@@ -77,6 +77,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - ✅ Voicing engine voices the whole progression at once (shortest path over every chord's placements) with low-interval-limit penalties, so a guide-tone line can't run out of register partway through
 - ✅ Two-hand "spread" voicing (root-shell-pretty: bass has the root, LH 3 and 7, RH 9/13/5 and written tensions); the default for settings-driven playback (설정 → 두 손)
 - ✅ A bare V7 resolving down a fifth to a minor chord (V7 → i, V7/ii, V7/vi …) is voiced with ♭9 and ♭13; the symbol stays as written, and any written tension turns this off
+- ✅ Shell and rootless registers (2026-12-12): both are placed by their lowest non-root note (the 3rd or 7th), with a floor of G3 and the aim at the floor (as low as fits), instead of by the bass note. Window and aim are separate options (`low`/`high`, `target`). Before, the register followed the bass and dropped about an octave at some keys (shells down to D♭2 with guide tones near C3). Now every key and form keeps the guide tones at G3 or above (tested); C, D♭ and D in A·B·A sit an octave up (2026-12-13)
 - ✅ Drop 2 voicing style, diatonic scale stacks (`scaleStack`: fourths, So What) and 6th-diminished block chords (in the harmonizer)
 - ✅ Melody lines as key degrees (`src/lib/music/line.ts`), used by the bebop widgets; alto sax and brass section instruments
 - ⬜ Voicing styles still missing: upper structure; a quartal style for whole progressions
@@ -84,7 +85,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - ⬜ Melody support (`MelodyExcerpt`) and the rights check
 - ⬜ Staff view (VexFlow)
 - ⬜ Per-section "들어봤어요" checkmarks; there is only one per chapter so far
-- 🟡 Listening review: on the fly by the author (decisions). Only the ballad groove has had a pass so far.
+- 🟡 Listening review: on the fly by the author (decisions). The ballad groove has had a pass, and the `same-song` set (5 examples) is reviewed and marked `approved` (2026-12-12; the author changed bar 8 of the F blues to `iiø7/ii V7/ii`).
 - 🟡 Pedagogical content audit: written (`docs/reviews/2026-10-15-content-audit.md`) and accepted by the author. Its rules are plan §6.1; its ch.1–7 fixes are applied (see "Content pass")
 
 ## Departures from the plan
@@ -102,7 +103,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - **Grooves beyond the plan's jazz buckets:** smooth jazz, funk, soul and pad. Plan §2 now says they add variety but don't count toward style coverage.
 - **Example sets are capped at 5** (a test enforces it). The plan only had a minimum of 3.
 - **Phase order:** phase 5 work (Dominant Palette, Three Minors, device demos) came before phase 2 (tooling) and phase 4 (tune data). The plan now says phases may overlap.
-- **Review is on the fly, not a queue:** all 66 examples are `generated` by AI (via `scripts/generate/`) and none are marked `approved`. The author reviews by reading and listening and reports fixes; plan §7 updated.
+- **Review is on the fly, not a queue:** examples are generated by AI (via `scripts/generate/`) and stay `generated` until the author reviews them; reviewed ones are marked `approved` (see "Listening review" above). The author reviews by reading and listening and reports fixes; plan §7 updated.
 - **Tune-based examples are entered from memory:** about 18 examples name a real tune (*Misty*, *Four*, *I'll Close My Eyes*, …), but their changes came from memory, not from the slide grids (plan §8.3). The author reports errors as they find them.
 - **Settings:** a `staff` toggle exists with no staff view behind it, and the default voicing is the two-hand "spread", not a choice for generated examples only.
 - **"Every concept is audible" (principle 1):** met for ch.1–7 now that the bebop and modal widgets exist; ch.9 has no sound (on hold).

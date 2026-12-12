@@ -44,7 +44,7 @@ A concept heard in only one setting gets tied to that sound. Hearing a backdoor 
 **Rules:**
 - **One example = one style + one analysis.** Each example is fixed: its own groove, tempo, instrumentation, usual key and a single Roman-numeral reading. There is no style switcher; to hear another style, the reader moves to another example.
 - **Each concept gets several examples** from different styles: at least 3 for every ★ concept, differing in style and ideally in era or tempo. A set holds **at most 5** (enforced by a test); more belong in Hear It in the Wild.
-- **🎲 Shuffle** on a widget jumps to another example of the same concept, usually in a different style.
+- **🎲 다른 예시** on a widget moves to the next example of the same concept, in the set's order, back to the first after the last. Its purpose is another example, not another style; sets are ordered so neighbours usually differ in style. Examples that each teach something of their own are tabs, and 🎲 moves within the tab (the Home Journey trips). The cap of 5 then counts per tab.
 
 **Style buckets (all within jazz):**
 
@@ -458,13 +458,14 @@ Widget example sets (`data/examples/*.json`) use the same `style`, `groove`, `te
 
 ## 9. Widget catalog
 
-Every widget has: a ▶ 듣기 button, the mini-player's key (starting at the usual key) and tempo, 🎲 shuffle to the next example (usually another style), a style tag, a short text summary, and a reset. Widgets marked ★ are the core experience to build first; ✦ marks new demos beyond the guide's direct content; 📝 marks content tasks from the content audit (they are prose or example-set edits, not widgets).
+Every widget has: a ▶ 듣기 button, the mini-player's key (starting at the usual key) and tempo, 🎲 다른 예시 (the next example in order; see §2), a style tag, a short text summary, and a reset. Widgets marked ★ are the core experience to build first; ✦ marks new demos beyond the guide's direct content; 📝 marks content tasks from the content audit (they are prose or example-set edits, not widgets).
 
 Chapters follow the book's 10-chapter layout (§1).
 
 ### 9.0 Cross-cutting demos
 
 - **DeviceAB** (built): a generic A/B/C card for any device, fed by an example set with variants. Use it for every device that doesn't need a custom interaction; build a dedicated widget only when the interaction itself teaches something.
+- **ListenCard** (built): progressions as chord strips, each with its own ▶ and the sounding chord lit, 🎲 for the next example. For hearing forms side by side when the point is not an A/B change.
 - ★ **Self-check** (`<Quiz>`): 2–3 questions per chapter with hidden answers.
   - Question kinds: multiple choice, "이건 무슨 장치?" (plays a `<Hear>` or DeviceAB example; the reader names the device), and "reveal the reading" (a progression whose numerals are hidden until tapped).
   - Answers explain, with a link back to the section.

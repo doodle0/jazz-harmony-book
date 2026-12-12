@@ -33,11 +33,15 @@ The author's rulings on the book. These override the plan (`docs/plan.md`) where
 
 - Multiple tensions in a chord symbol are separated by commas: G7(♭9, ♭13), CΔ7(9, ♯11, 13). `format.ts` emits this; prose, JSON and tension-list table cells follow it. Scale formulas and chord-tone lists stay space-separated (1 3 5 ♭7). (2026-10-14)
 - A plain V7 that resolves to a minor chord is voiced with ♭9 and ♭13 by default; the symbol stays as written. Written tensions override this. (2026-10-18)
+- Shell and rootless voicings keep their 3rd and 7th at G3 or above in every key, as low as that allows; the register is measured by the lowest non-root note, not the bass. The floor and the aim are separate settings. In C, A·B·A rootless starts on F4 (D-9: F4 A4 C5 E5), and the author accepts that height. (2026-12-13)
 - "음도" means scale degree (e.g. "남은 음도 2 4 6"); it is not a typo. (2026-10-14)
 
 ## Design
 
 - The "jazz club poster" look: warm cream paper, bold Blue Note-ish blocks (mustard, tomato, teal, ink), chunky rounded cards with hard offset shadows; dark mode is a smoky club. Playful, never flat, corporate or technical. (2026-10-13)
+- Pick a card by its teaching purpose, not by how many progressions it holds. `DeviceAB` is for A/B: one change, hear the difference. `ListenCard` is for hearing forms side by side with the chords in view (ch.1 major vs minor ii-V). A custom widget is justified when the interaction itself teaches, like the hold button and tritone keys in Why V7 pulls. The inline `<Hear>` pill can look like an aside, so a card is used where the sound is central. (2026-12-12)
+- 🎲 다른 예시 means literally another example: it always moves to the next one in order and wraps to the first. It is not a style switch. Examples that are lessons of their own (the Home Journey trips: classical cadence, jazz ii-V-I, jazz turnaround) are shown as tabs so none reads as secondary; within a tab, 🎲 다른 예시 gives the same trip in other styles. (2026-12-12)
+- A/B cards (`DeviceAB`) open on version A unless the page sets `start`. The ch.5 device cards set `start="B"`, so they open on the device; the others, ch.1 included, open on A. (2026-12-12)
 
 ## Copyright
 

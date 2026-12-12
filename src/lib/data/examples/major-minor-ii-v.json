@@ -1,0 +1,117 @@
+{
+	"concept": "major-minor-ii-v",
+	"title": "메이저 ii-V-I과 마이너 ii-V-i",
+	"summary": "두 종지를 하나씩 들어 보세요. 마이너에서는 ii가 ø7이 되고, V7에 ♭9와 ♭13이 붙습니다.",
+	"examples": [
+		{
+			"id": "mmiiv-swing",
+			"title": "미디엄 스윙",
+			"style": "swing",
+			"key": "C",
+			"tempo": 132,
+			"variants": {
+				"major": {
+					"label": "메이저 ii-V-I",
+					"prog": "ii-7 | V7 | IΔ7 | %"
+				},
+				"minor": {
+					"label": "마이너 ii-V-i",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-6 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "mmiiv-bossa",
+			"title": "보사노바",
+			"style": "bossa",
+			"key": "C",
+			"tempo": 128,
+			"variants": {
+				"major": {
+					"label": "메이저 ii-V-I",
+					"prog": "ii-7 | V7 | IΔ7 | %"
+				},
+				"minor": {
+					"label": "마이너 ii-V-i",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-6 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "mmiiv-ballad",
+			"title": "발라드",
+			"style": "ballad",
+			"key": "C",
+			"tempo": 70,
+			"variants": {
+				"major": {
+					"label": "메이저 ii-V-I",
+					"prog": "ii-7 | V7 | IΔ7 | %"
+				},
+				"minor": {
+					"label": "마이너 ii-V-i",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-6 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "mmiiv-waltz",
+			"title": "재즈 왈츠",
+			"style": "waltz",
+			"key": "C",
+			"tempo": 160,
+			"variants": {
+				"major": {
+					"label": "메이저 ii-V-I",
+					"prog": "ii-7 | V7 | IΔ7 | %"
+				},
+				"minor": {
+					"label": "마이너 ii-V-i",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-6 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		},
+		{
+			"id": "mmiiv-latin",
+			"title": "아프로-쿠반",
+			"style": "latin",
+			"key": "C",
+			"tempo": 180,
+			"variants": {
+				"major": {
+					"label": "메이저 ii-V-I",
+					"prog": "ii-7 | V7 | IΔ7 | %"
+				},
+				"minor": {
+					"label": "마이너 ii-V-i",
+					"prog": "iiø7 | V7(♭9, ♭13) | i-6 | %"
+				}
+			},
+			"provenance": {
+				"status": "generated",
+				"origin": "ai",
+				"model": "claude-opus-5-5/v1"
+			}
+		}
+	]
+}

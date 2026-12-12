@@ -273,18 +273,23 @@ body {
 		center no-repeat;
 }
 
-/* tables scroll sideways on phones instead of pushing the page */
-.prose table {
-	display: block;
+/* tables stretch to the column; the wrapper (added at build time in
+   vite.config.ts) scrolls sideways on phones instead of pushing the page */
+.prose .table-scroll {
 	overflow-x: auto;
-	border-collapse: separate;
-	border-spacing: 0;
+	max-width: 100%;
+	margin: 1.5em 0;
 	border: 2px solid var(--ink);
 	border-radius: 14px;
+	background: var(--card);
+}
+.prose .table-scroll table {
+	width: 100%;
+	margin: 0;
+	border-collapse: separate;
+	border-spacing: 0;
 	font-size: 0.9rem;
 	line-height: 1.5;
-	background: var(--card);
-	max-width: 100%;
 	white-space: nowrap;
 }
 .prose th:not(.not-prose *),

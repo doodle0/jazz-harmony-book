@@ -15,7 +15,8 @@
 
 	const sets = import.meta.glob<ExampleSet>('../data/examples/*.json', { eager: true, import: 'default' });
 
-	let { set: setId, color = 'var(--leaf)', kicker = 'A/B 비교' }: { set: string; color?: string; kicker?: string } = $props();
+	// `start`: the version shown first (default: the first one, A)
+	let { set: setId, color = 'var(--leaf)', kicker = 'A/B 비교', start }: { set: string; color?: string; kicker?: string; start?: string } = $props();
 
 	const id = $props.id();
 	// the set is fixed for the widget's lifetime
@@ -26,8 +27,8 @@
 
 	let ex = $derived(deck.current);
 	let variantKeys = $derived(Object.keys(ex.variants ?? {}));
-	let variant = $state('B');
-	let v = $derived(variantKeys.includes(variant) ? variant : variantKeys[variantKeys.length - 1]);
+	let variant = $state(untrack(() => start) ?? '');
+	let v = $derived(variantKeys.includes(variant) ? variant : variantKeys[0]);
 	let key = $derived(player.keyFor(id, parseKey(ex.key), ex.id));
 	let arranged = $derived(arrange(ex, { key, variant: v, voicing: settings.voicing }));
 	let playing = $derived(player.isPlaying(id));

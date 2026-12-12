@@ -5,6 +5,22 @@ import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+// Wrap each prose table in a scroll box, so the table itself can stretch to the
+// column width while wide tables still scroll sideways on phones (layout.css).
+type HastNode = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+const wrapTables = () => (tree: HastNode) => {
+	const walk = (node: HastNode) => {
+		node.children = node.children?.map((child) => {
+			if (child.type === 'element' && child.tagName === 'table') {
+				return { type: 'element', tagName: 'div', properties: { className: ['table-scroll'] }, children: [child] };
+			}
+			walk(child);
+			return child;
+		});
+	};
+	walk(tree);
+};
+
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
@@ -18,7 +34,7 @@ export default defineConfig({
 			adapter: adapter(),
 			// GitHub Pages serves the site from /<repo>; set BASE_PATH=/jazz-harmony-book in CI
 			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` },
-			preprocess: [mdsvex({ extensions: ['.svx'], smartypants: false })],
+			preprocess: [mdsvex({ extensions: ['.svx'], smartypants: false, rehypePlugins: [wrapTables] })],
 			extensions: ['.svelte', '.svx']
 		})
 	],

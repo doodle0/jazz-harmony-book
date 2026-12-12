@@ -31,8 +31,16 @@ describe.each(Object.entries(sets))('%s', (_, set) => {
 	});
 });
 
-it('every set has at most five grooves', () => {
-	for (const [file, set] of Object.entries(sets)) expect(set.examples.length, file).toBeLessThanOrEqual(5);
+// a concept is a set, or one tab of a set whose examples carry `tab` (Home Journey trips)
+it('every concept has at most five grooves', () => {
+	for (const [file, set] of Object.entries(sets)) {
+		const counts = new Map<string, number>();
+		for (const e of set.examples as (typeof set.examples[number] & { tab?: string })[]) {
+			const t = e.tab ?? '';
+			counts.set(t, (counts.get(t) ?? 0) + 1);
+		}
+		for (const [t, n] of counts) expect(n, `${file} ${t}`).toBeLessThanOrEqual(5);
+	}
 });
 
 it('every concept set spans at least two styles', () => {

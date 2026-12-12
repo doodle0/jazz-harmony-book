@@ -28,9 +28,17 @@ export interface VoiceOptions {
 	/** For 'A' / 'B' / 'alternate' / 'rootless': four-note rootless forms (default), or
 	 *  root-position shells, where A = 1-3-7 and B = 1-7-3 */
 	family?: 'rootless' | 'shell';
-	/** Window for the lowest note of the voicing (for 'spread', of the left hand) */
+	/** Register window: where the measured note may go. Shell and rootless forms measure
+	 *  the lowest note that isn't the root (a 3rd or 7th, which is what the ear hears as the
+	 *  voicing's height), default G3–A4: 12 keys plus a ii-V-I's own 2-semitone drift need
+	 *  14 semitones. Chord-tone styles measure the lowest note, default C3–D4. 'spread':
+	 *  the left hand's lowest note */
 	low?: number;
 	high?: number;
+	/** Where the measured note would rather be, apart from the window (no cost within 4
+	 *  semitones of it). Default: shell and rootless forms the floor (`low`), so they sit
+	 *  as low as the window allows; chord-tone styles the middle of the window */
+	target?: number;
 	/** 'spread': highest note the right hand may reach */
 	top?: number;
 	/** Keep unwritten colour tones inside this scale (degrees from its tonic): a 9th or 13th
@@ -192,6 +200,16 @@ function placements(c: Chord, degrees: string[], low: number, high: number): Voi
 		if (v.length && v[0].midi === b) out.push(v);
 	}
 	return out;
+}
+
+/** The note a shell or rootless voicing's register is measured by: its lowest non-root note. */
+function anchor(v: VoicedNote[]): number {
+	return v.find((n) => n.degree !== '1')?.midi ?? v[0].midi;
+}
+
+/** All placements of a shell or rootless form whose anchor lies in [low, high]. */
+function anchoredPlacements(c: Chord, degrees: string[], low: number, high: number): VoicedNote[][] {
+	return placements(c, degrees, low - 12, high).filter((v) => anchor(v) >= low && anchor(v) <= high);
 }
 
 // ---- two-hand spread voicings ----------------------------------------------------
@@ -364,9 +382,14 @@ export function voiceProgression(chords: Chord[], style: VoicingStyle, opts: Voi
 	chords = minorDominants(chords);
 	const spread = style === 'spread' && opts.family !== 'shell';
 	const shell = style === 'shell' || (opts.family === 'shell' && !CHORD_TONE_STYLES.includes(style));
-	const low = opts.low ?? 48;
-	const high = opts.high ?? 62;
-	const center = (low + high) / 2;
+	// shell and rootless forms place by their 3rd or 7th, so the register the ear hears is
+	// the same whichever form (1-3-7, 1-7-3, 3-…, 7-…) a chord takes
+	const anchored = !CHORD_TONE_STYLES.includes(style);
+	const low = opts.low ?? (anchored ? 55 : 48);
+	const high = opts.high ?? (anchored ? 69 : 62);
+	// the floor and the aim are separate: a higher floor must not pull the aim up with it
+	const target = opts.target ?? (anchored ? low : (low + high) / 2);
+	const at = anchored ? anchor : (v: VoicedNote[]) => v[0].midi;
 	// 'alternate' switches form on each new chord; a repeated bar keeps its voicing
 	let turn = -1;
 	const layers: Candidate[][] = chords.map((c, i) => {
@@ -397,11 +420,11 @@ export function voiceProgression(chords: Chord[], style: VoicingStyle, opts: Voi
 						? inversions.map(([a, b, c, d]) => [c, a, b, d])
 						: [base];
 			return shapes
-				.flatMap((d) => placements(c, d, low, high))
+				.flatMap((d) => (anchored ? anchoredPlacements : placements)(c, d, low, high))
 				.map((v) => ({
 					v,
 					form,
-					own: 1.5 * mud(v) + 0.3 * Math.max(0, Math.abs(v[0].midi - center) - 4) + (i === 0 && form === 'B' ? 0.5 : 0)
+					own: 1.5 * mud(v) + 0.3 * Math.max(0, Math.abs(at(v) - target) - 4) + (i === 0 && form === 'B' ? 0.5 : 0)
 				}));
 		});
 	});

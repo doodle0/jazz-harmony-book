@@ -36,6 +36,7 @@ export interface Example {
 	/** single progression, or several to A/B */
 	prog?: string;
 	variants?: Record<string, Variant>;
+	/** fixed voicing style for this example; like `stack`, it overrides the reader's setting */
 	voicing?: VoicingStyle;
 	/** fixed voicing as a degree stack from the bass up, e.g. '1 5 9 13 3 7 ♯11' (overrides `voicing`) */
 	stack?: string;
@@ -128,7 +129,7 @@ export function arrange(ex: Example, o: ArrangeOptions = {}): Arranged {
 	const voicings =
 		o.voicings ??
 		(stack ? chords.map((c) => voiceStack(c.chord, stack, ex.stackLow)) : null) ??
-		voiceProgression(chords.map((c) => c.chord), o.voicing ?? ex.voicing ?? 'spread', o.voiceOptions);
+		voiceProgression(chords.map((c) => c.chord), ex.voicing ?? o.voicing ?? 'spread', o.voiceOptions);
 	const seq = renderGroove(o.style ?? ex.style, {
 		chords,
 		voicings,

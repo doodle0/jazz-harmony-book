@@ -79,7 +79,7 @@ V7을 보면 할 수 있는 수는 두 가지입니다:
 
 > **용어 메모:** 클래식에서 서브도미넌트는 IV만 가리킵니다. V로 가기 위한 여러 코드를 모두 포괄하는 말은 **프리도미넌트**입니다.
 
-<DeviceAB set="secondary-dominant" />
+<DeviceAB start="B" set="secondary-dominant" />
 
 ### 실전 적용
 - 🎷 **솔로:** 세컨더리 도미넌트에서는 **목표 키**를 기준으로 생각하세요. 목표가 마이너면 하모닉 마이너나 프리지안 도미넌트, 메이저면 믹솔리디안이나 얼터드. 세컨더리 도미넌트의 3도는 목표 코드의 이끎음이니 거기에 착지하세요.
@@ -98,7 +98,7 @@ V7을 보면 할 수 있는 수는 두 가지입니다:
 
 **샤프 포 워크다운:** ♯ivø7 – VII7 – iii – VI7 – ii – V – I. ♯ivø7 – VII7은 iii로 가는 ii-V이고, 그 iii부터는 I까지 5도씩 내려갑니다. I에 머무는 마디들을 긴 턴어라운드로 채우는 고전적인 방법입니다. *I'll Close My Eyes*, *Misty*, *Ceora*에 나옵니다(*Ceora*는 마지막에 I을 비껴가는데, 그 이야기는 §6에서).
 
-<DeviceAB set="sharp-four" color="var(--mustard)" />
+<DeviceAB start="B" set="sharp-four" color="var(--mustard)" />
 
 ### 실전 적용
 - 🎷 **솔로:** 도미넌트 사슬을 따라 내려가는 가이드톤 라인(3 → 7 → 3 → 7 … 반음씩 하행)을 연습하세요.
@@ -119,7 +119,7 @@ V7을 같은 역할을 하는 다른 코드로 바꿉니다. 수업에서는 sub
 
 *It Could Happen to You*의 첫 부분이 바로 이 과정을 거친 모양입니다. 세컨더리 도미넌트로 단순화한 뼈대(A), 그것을 ii-V로 쪼갠 것(B), V7(♭9)을 viio7으로 바꾼 원곡(C)을 비교해 보세요.
 
-<DeviceAB set="dim-sub" color="var(--sky)" />
+<DeviceAB start="B" set="dim-sub" color="var(--sky)" />
 
 ### 트라이톤 대체
 
@@ -136,13 +136,13 @@ V7을 트라이톤 떨어진 도미넌트로 바꿉니다: **G7 → D♭7**. 표
 
 예시: *The Girl from Ipanema* (ii-7 – ♭II7 – IΔ7, 근음 반음계 하행). 같은 곡의 II7(♯11)에는 리디안 도미넌트가 어울립니다. NewJeans *Ditto*에도 같은 움직임이 나옵니다.
 
-<DeviceAB set="tritone-sub" color="var(--tomato)" />
+<DeviceAB start="B" set="tritone-sub" color="var(--tomato)" />
 
 ### iii – ♭III – ii – V – I
 
 iii – VI7 – ii – V의 VI7은 V7/ii이므로, 그 대체인 **♭III7**(= subV7/ii)이 반음으로 미끄러집니다: iii – ♭III7 – ii – V – I. 악보에 VI7이라고 적혀 있어도 웬만하면 잘 어울립니다. *Four*의 엔딩, *How High the Moon*, *Celia*.
 
-<DeviceAB set="iii-biii" color="var(--sky)" />
+<DeviceAB start="B" set="iii-biii" color="var(--sky)" />
 
 ### 실전 적용
 - 🎷 **솔로:** V7 위에서 대체 코드의 리디안 도미넌트를 연주하세요: D♭ 리디안 도미넌트 = G 얼터드. 둘은 같은 것이니 하나로 익히세요.
@@ -157,7 +157,7 @@ iii – VI7 – ii – V의 VI7은 V7/ii이므로, 그 대체인 **♭III7**(= s
 
 **사슬에 대체 섞기.** 익스텐디드 도미넌트(5.2)의 아무 도미넌트나 트라이톤 대체하면 베이스도 반음계가 됩니다. 적당히, 또는 전부 섞으면 반음계 라인이 나와서 연주자 입장에서 아주 재미있습니다. *Sweet Lorraine*은 subV7을 많이 쓰는데, 단순화하면 이 사슬입니다. Nat King Cole 버전과 Frank Sinatra 버전의 코드가 꽤 다르다는 것도 들어 보세요: 큰 틀만 기억하고 변주는 자유롭게 하면 됩니다.
 
-<DeviceAB set="extended-dominants" color="var(--plum)" />
+<DeviceAB start="B" set="extended-dominants" color="var(--plum)" />
 
 **바꾼 다음 다시 쪼개기.** 트라이톤 대체된 도미넌트를 다시 ii-V로 쪼개면, ii-V가 반음씩 미끄러져 내려갑니다: ♭iii-7 ♭VI7 – ii-7 V7. 마지막 V7도 대체해서 쪼개면 ♭vi-7 ♭II7 – I이 됩니다.
 
@@ -170,7 +170,7 @@ iii – VI7 – ii – V의 VI7은 V7/ii이므로, 그 대체인 **♭III7**(= s
 
 긴 곡을 분석할 때는 하나하나 세컨더리로 따지기보다 "반음 하행 ii-V구나" 하고 **패턴으로 퉁 치는 게** 제일 좋습니다.
 
-<DeviceAB set="chromatic-ii-v" color="var(--mustard)" />
+<DeviceAB start="B" set="chromatic-ii-v" color="var(--mustard)" />
 
 > **생각해 보기:** *It Could Happen to You*의 후반에는 F-7 자리에 F♯-7 B7을 치는 버전이 있습니다. 이 B7은 어떻게 해석할 수 있을까요? 바로 뒤에 B♭7(또는 F-7 B♭7)이 온다는 점을 힌트로 삼아 보세요. 답은 장 끝의 확인 문제에 있습니다.
 

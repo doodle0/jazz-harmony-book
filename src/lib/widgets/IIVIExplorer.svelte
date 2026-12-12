@@ -45,17 +45,16 @@
 		voicing: (form === 'A' || form === 'B' ? form : 'alternate') as VoicingStyle,
 		voiceOptions: {
 			startForm: form === 'BAB' ? ('B' as const) : ('A' as const),
-			// shells: the root may sit anywhere from C2 to G3; the guide tones' line decides the octave
-			...(shell ? { family: 'shell' as const, low: 36, high: 55 } : { halfDimNinth: ninth })
+			// both kinds place by the 3rd or 7th (G3–A4 by default, as low as fits), so the root of a shell follows
+			...(shell ? { family: 'shell' as const } : { halfDimNinth: ninth })
 		}
 	});
 	let arranged = $derived(arrange(ex, { ...opts, key }));
 	let playing = $derived(player.isPlaying(id));
 	let shown = $derived(playing && player.mark >= 0 ? player.mark : 0);
 	let shownForm = $derived(arranged.voicings[shown].form);
-	// shells move register with the key, so the keyboard follows them (from a C or F up to an E or B)
+	// the voicings move register with the key, so the keyboard follows them (from a C or F up to an E or B)
 	let range = $derived.by(() => {
-		if (!shell) return { low: 45, high: 74 };
 		const all = arranged.voicings.flatMap((v) => v.notes.map((n) => n.midi));
 		let low = Math.min(...all) - 1;
 		let high = Math.max(...all) + 1;

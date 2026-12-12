@@ -135,9 +135,12 @@ describe('voicing', () => {
 		expect(names(v[1].notes)).toBe('F A B E');
 		expect(names(v[2].notes)).toBe('E G B D');
 	});
-	it('auto rootless finds the same smooth path', () => {
+	// with the 3rd and 7th kept at G3 or above, A·B·A in C would start on F4, so the
+	// lower B·A·B wins (the author's register ruling, 2026-12-13)
+	it('auto rootless takes the smooth path that sits lowest', () => {
 		const v = voiceProgression(['D-7', 'G7', 'CΔ7'].map(parseChord), 'rootless');
-		expect(v.map((x) => names(x.notes))).toEqual(['F A C E', 'F A B E', 'E G B D']);
+		expect(v.map((x) => names(x.notes))).toEqual(['C E F A', 'B E F A', 'B D E G']);
+		expect(v[0].notes[0].midi).toBe(60);
 	});
 	it('voices the minor ii-V-i like the guide', () => {
 		const v = voiceProgression(['Dø7', 'G7(b9, b13)', 'C-9'].map(parseChord), 'alternate', { startForm: 'B' });
@@ -196,10 +199,18 @@ describe('voicing', () => {
 		for (const minor of [false, true])
 			for (const chords of iiVI(minor))
 				for (const startForm of ['A', 'B'] as const) {
-					const v = voiceProgression(chords, 'alternate', { family: 'shell', startForm, low: 36, high: 55 });
+					const v = voiceProgression(chords, 'alternate', { family: 'shell', startForm });
 					// the root is the bass; 3 and 7 move by step or stay
 					expect(maxMove(v, 1)).toBeLessThanOrEqual(2);
 				}
+	});
+	it('keeps the 3rd and 7th of shells and rootless forms at G3 or above in all 12 keys', () => {
+		for (const minor of [false, true])
+			for (const chords of iiVI(minor))
+				for (const family of ['shell', 'rootless'] as const)
+					for (const startForm of ['A', 'B'] as const)
+						for (const v of voiceProgression(chords, 'alternate', { family, startForm }))
+							for (const n of v.notes) if (n.degree !== '1') expect(n.midi).toBeGreaterThanOrEqual(55);
 	});
 	it('leads rootless A/B forms by step in all 12 keys', () => {
 		for (const minor of [false, true])

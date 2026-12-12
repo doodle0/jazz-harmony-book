@@ -5,6 +5,7 @@
 	"examples": [
 		{
 			"id": "dt-tonicize",
+			"tab": "묵어 가는 집",
 			"title": "6.1 묵어 가는 집: ♭III로 으뜸음화",
 			"style": "swing",
 			"key": "E♭",
@@ -52,6 +53,7 @@
 		},
 		{
 			"id": "dt-deceptive",
+			"tab": "옆집 문",
 			"title": "6.2 옆집 문을 열다: 위종지",
 			"style": "ballad",
 			"key": "F",
@@ -95,6 +97,7 @@
 		},
 		{
 			"id": "dt-interchange",
+			"tab": "다른 조명",
 			"title": "6.3 같은 집, 다른 조명: 모달 인터체인지",
 			"style": "bossa",
 			"key": "C",
@@ -126,6 +129,7 @@
 		},
 		{
 			"id": "dt-backdoor",
+			"tab": "뒷문",
 			"title": "6.4 뒷문으로: 백도어",
 			"style": "ballad",
 			"key": "C",
