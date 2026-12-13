@@ -4,7 +4,15 @@ Status of the web book against the plan (`docs/plan.md`). Update this file in th
 
 Status marks: ✅ done · 🟡 partial · ⬜ not started · ⏸ on hold · ✖ dropped
 
-Last updated: 2026-10-15
+Last updated: 2026-12-13
+
+## Chapters
+
+| Chapter | Status | Notes |
+|---|---|---|
+| 1. 기능을 듣는다 | ✅ | Reviewed by the author (2026-12-13): prose, widgets and all 36 examples in its six sets approved. The shell → four-note step is a toggle in the rootless explorer |
+| 2–7 | 🟡 | Written, widgets built; author review in progress |
+| 8–10 | ⏸ | On hold (decisions) |
 
 ## Phases (plan §10)
 
@@ -32,8 +40,8 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | ★ Same Song, Any Key | ✅ | 5 examples |
 | ★ Why V7 Pulls | ✅ | 5 examples; "V7에서 멈추기" hold; the 3rd and 7th glide to 1 and 3 on the V7 → I change, and "해결 보기" replays it |
 | Home-Away-Home Journey | ✅ | Ch.1 (3 trips: classical cadence in triads with close voicing, jazz ii-V-I, jazz turnaround; the blues trip was dropped 2026-12-12) and ch.6 (4 detours: inn, neighbour's door, dimmed light, back door). Walker follows the music; the slider steps through by hand. The trips are tabs; in ch.1 🎲 plays the same trip in other styles (3–4 each), ch.6 has one example per trip so 🎲 is hidden (2026-12-12) |
-| ★ ii-V-I Voicing Explorer | ✅ | Two instances in ch.1: root-position shells (1-3-7 / 1-7-3, with bass) and four-note rootless. A / B / A·B·A / B·A·B, form badge, ø7 ninth toggle, voice-leading ladder. Leads by step in all 12 keys (tested) |
-| Guide-tone line | ⬜ | |
+| ★ ii-V-I Voicing Explorer | ✅ | Two instances in ch.1. Shells (1-3-7 / 1-7-3, with bass): A / B / A·B·A / B·A·B. Four-note rootless: A·B·A / B·A·B only, a 3·7만 / 4음 toggle that swaps layers mid-play (the same voicing thinned to its 3rd and 7th; ladder and keys keep one scale), ø7 ninth toggle. Ch.1 prose defines a rootless voicing in three steps from the shell; the widget summary only says what to listen for. Form badge, voice-leading ladder. Leads by step in all 12 keys (tested) |
+| Guide-tone line | ✖ | Folded into the ii-V-I Explorer (2026-12-13): the rootless card's 3·7만 / 4음 toggle drops the upper notes under the same progression |
 | ★ Mode Brightness Slider | ✅ | Circle of fifths, the changed note's mark glides to its new key; only the 특징음 is highlighted in the degree boxes. Shuffle examples are generic vamps, not the plan's per-mode settings yet. |
 | ★ Rub Test | ✅ | Ratings, reveal, "기피음을 일부러" phrase, Corcovado link |
 | Tension Heatmap | ⬜ | |
@@ -85,7 +93,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - ⬜ Melody support (`MelodyExcerpt`) and the rights check
 - ⬜ Staff view (VexFlow)
 - ✅ "들어봤어요" checkmarks removed (2026-12-13): the end-of-chapter button and the ✓ count on the home page are gone; self-check answers are the only stored progress
-- 🟡 Listening review: on the fly by the author (decisions). The ballad groove has had a pass, and the `same-song` set (5 examples) is reviewed and marked `approved` (2026-12-12; the author changed bar 8 of the F blues to `iiø7/ii V7/ii`).
+- 🟡 Listening review: on the fly by the author (decisions). The ballad groove has had a pass. Ch.1's six sets (same-song, why-v7, journeys, major-minor-ii-v, minor-v7, ii-v-i; 36 examples) are reviewed and marked `approved` (2026-12-12/13; the author changed bar 8 of the F blues to `iiø7/ii V7/ii`).
 - 🟡 Pedagogical content audit: written (`docs/reviews/2026-10-15-content-audit.md`) and accepted by the author. Its rules are plan §6.1; its ch.1–7 fixes are applied (see "Content pass")
 
 ## Departures from the plan
@@ -116,7 +124,7 @@ Tasks from `docs/reviews/2026-10-15-content-audit.md`, in its priority order, ad
 |---|---|---|---|
 | 1 | Factual and consistency fixes (audit §2) | ✅ | Three Minors harmonic → i-Δ7 (widget text explains the usual i-6/i-7), splice sentence names the same root, 세 → 네 마디, ♯iv-7 note, ♭VII7 claim explained, 함정 문제 stays in C, `chromatic-ii-v` latin/alice fixed, 전위 등식 moved to ch.4, "11 except sus". On hold with ch.8–10: "보통은" (ch.8), *Nica's Dream* (ch.10) |
 | 2 | Prerequisites note + *Autumn Leaves* analysis frame | ✅ | Note at the top of ch.1 |
-| 3 | Ch.1 about voicing, without "텐션" / "기피음" | ✅ | Prose and the ii-V-I Explorer's labels and legend |
+| 3 | Ch.1 about voicing, without "텐션" / "기피음" | ✅ | Prose and the ii-V-I Explorer's labels and legend. Since 2026-12-13 the basic meaning of a tension is a prerequisite, and ch.1 calls 9 and 13 텐션 (the prerequisites note lists it); 기피음 stays out |
 | 4 | Self-check questions in every chapter | ✅ | Ch.1–7; the ch.5 "생각해 보기" answer is in its quiz |
 | 5 | Remove line cliché and *Out of the Past* | ✅ | Ch.5, ch.6, ch.8, ch.9, ch.10 |
 | 6 | Sounds for ch.4 and ch.7 | ✅ | Done with full widgets instead of interim sounds, plus a "functional vs modal" DeviceAB in ch.7 |

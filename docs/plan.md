@@ -25,7 +25,7 @@ The book is **non-commercial**. Most content (original examples, analyses, prose
 - The English guide (`practical-guide.en.md`) is reference only.
 - **Review:** `docs/reviews/2026-10-15-content-audit.md`, a pedagogical audit accepted by the author. Its rules are folded into §6.1 and its tasks into §9 and §10; that file keeps the line-level findings.
 
-**Audience and prerequisites:** readers already know intervals, chord construction, Roman numerals, basic progressions, the ii-V-I and the blues form. Ch.1 reviews these only to align terms. Song forms (AABA, ABAC) and pentatonics are not formal prerequisites, but readers are implied to know them: mention them freely without teaching them. Everything else, including tensions and altered tensions, is taught before it is used (§6.1).
+**Audience and prerequisites:** readers already know intervals, chord construction, Roman numerals, basic progressions, the ii-V-I and the blues form. Ch.1 reviews these only to align terms. Song forms (AABA, ABAC) and pentatonics are not formal prerequisites, but readers are implied to know them: mention them freely without teaching them. The basic meaning of a tension (9, 11, 13 on a 7th chord) is a prerequisite too (decisions, 2026-12-13). Everything else, including altered tensions, is taught before it is used (§6.1).
 
 **Chapters 8–10 are tentative.** Workflow, practice routines and quick reference feel auxiliary, and the author hasn't decided whether to keep them. Don't build widgets or do content work for them until that's decided (§13).
 
@@ -206,7 +206,7 @@ Widget props use Roman numerals or chord symbols in the guide's notation. `examp
 
 These come from the content audit (`docs/reviews/2026-10-15-content-audit.md`). Apply them to every new or edited chapter, widget text and example set.
 
-1. **Teach before use.** A term, chord symbol or scale that isn't a prerequisite (§1) is explained before or where it first appears. If the full treatment comes later, give a one- or two-line preview with a forward link. Never assume tensions or altered tensions. Song forms and pentatonics may be mentioned without teaching (§1).
+1. **Teach before use.** A term, chord symbol or scale that isn't a prerequisite (§1) is explained before or where it first appears. If the full treatment comes later, give a one- or two-line preview with a forward link. Never assume altered tensions (the basic meaning of a tension is a prerequisite). Song forms and pentatonics may be mentioned without teaching (§1).
 2. **Name the analysis frame.** When minor-key material is read against the relative major (for scale choice) rather than the minor tonic, say so in one sentence. A `<Hear>` pill and the prose next to it use the same frame.
 3. **One definition per device.** Each device is defined in one place. Variants used elsewhere (♯iv-7 vs ♯ivø7, ø7 before a major target) are pointed out where they occur. When one passage gets two readings, say so and cross-link both.
 4. **Rules stay as soft as the book makes them.** Later chapters don't restate a softened rule as absolute ("기피음은 피한다" → "보통은", with a link to ch.2's "규칙 위의 규칙"). Absolute claims carry their exceptions ("dominant 11 is an avoid note, except in sus chords, §7").
@@ -484,7 +484,7 @@ Chapters follow the book's 10-chapter layout (§1).
 
 ### Ch.1 Hearing function
 - 📝 **Frame the chapter as review.** The opening says this chapter aligns terms for material readers already know (§1); its new content is the tritone explanation, the A/B forms and guide tones. A short "이 책을 읽기 전에" note listing the prerequisites goes on the home page or at the top of ch.1.
-- 📝 **About voicing, not tensions.** Ch.1 drops the words "텐션" and "기피음" and teaches *how a ii-V-I is voiced*: shells, then the A/B rootless shapes, with the voicings shown as degree stacks and the focus on voice leading (each voice moves by step, A and B alternate). The rootless section stays in ch.1; the vocabulary for why 9 and 13 sound good comes in ch.2–3.
+- 📝 **About voicing, not tensions.** Ch.1 drops the word "기피음" (and, until 2026-12-13, "텐션", which is now a prerequisite and names the 9s and 13s) and teaches *how a ii-V-I is voiced*: shells, then the A/B rootless shapes, with the voicings shown as degree stacks and the focus on voice leading (each voice moves by step, A and B alternate). The rootless section stays in ch.1; the vocabulary for why 9 and 13 sound good comes in ch.2–3.
 - ★ **Same Song, Any Key** (built):
   - A progression plays in its usual key, then the reader picks other keys: the *All of Me* opening (C, G, A♭ as in the lecture), plus shuffle examples in other styles, such as a bossa or a waltz.
   - Letter names change on screen while the Roman numerals stay fixed.
@@ -493,13 +493,13 @@ Chapters follow the book's 10-chapter layout (§1).
 - ✦ **Home-Away-Home Journey:**
   - The lecture's "코드 진행은 여행이다" metaphor as an animated path: a small house, a walk outward, the walk back.
   - Each chord is a step; the reader drags a slider along the path to scrub through the progression and hears where "home" is.
-  - Examples: a classical IV–V–I, a jazz ii–V–I, a turnaround in a ballad, a blues.
+  - Trips as tabs: a classical I–IV–V7–I in triads, a jazz ii–V–I and a jazz turnaround; 🎲 plays the trip in other styles (decisions, 2026-12-12). The blues trip was dropped.
   - Ch.6 reuses the same house picture for its four "other ways home", so build it to take a detour path too.
 - ★ **ii-V-I Voicing Explorer** (built):
-  - Major/minor toggle; voicing styles: shell / A form / B form / alternating A-B.
+  - Major/minor toggle. The shell card has A form / B form / A·B·A / B·A·B; the four-note card has the two alternations only, since the shell card already shows why to alternate (decisions, 2026-12-13).
   - Lines on the piano connect each voice to the next, showing that every voice moves by step.
   - "정석 ♭9 vs ♮9" toggle on minor iiø7.
-- **Guide-tone line:** plays only 3rds and 7ths over a bass line, then adds the full voicing.
+- ✖ **Guide-tone line:** folded into the ii-V-I Voicing Explorer (2026-12-13). The four-note card's 3·7만 / 4음 toggle plays the same progression with or without the upper notes; the 3rd and 7th don't move.
 - **Self-check:** replaces the drill's old listening checkmark, which tracked a paper exercise as listening.
 
 ### Ch.2 Modes and chord-scale
@@ -520,7 +520,7 @@ Chapters follow the book's 10-chapter layout (§1).
   - Tap any cell to hear that note against that chord.
   - It gives a one-screen gut map of where the rubs are.
 - **How Many Keys:** pick a chord quality; see which parent keys contain it on the circle of fifths. Tap a key to hear the chord inside that key's ii-V-I.
-- **Tension Builder:** add 9/11/13 one at a time to a chord, choosing between Ionian and Lydian. Hear the natural 11 clash and the ♯11 open the chord up. This is where readers first get the word "텐션" for the 9s and 13s they already heard in ch.1's voicings.
+- **Tension Builder:** add 9/11/13 one at a time to a chord, choosing between Ionian and Lydian. Hear the natural 11 clash and the ♯11 open the chord up. Ch.1 already names the 9s and 13s in its voicings as 텐션; this is where readers hear which tensions fit which chord.
 - **Lydian/Dorian chord:** fifths stack visibly from 1 and 3 (or ♭3).
 
 ### Ch.3 Minor scales and the dominant palette

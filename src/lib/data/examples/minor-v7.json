@@ -20,7 +20,7 @@
 				}
 			},
 			"provenance": {
-				"status": "generated",
+				"status": "approved",
 				"origin": "ai",
 				"model": "claude-opus-5-5/v1"
 			}
@@ -42,7 +42,7 @@
 				}
 			},
 			"provenance": {
-				"status": "generated",
+				"status": "approved",
 				"origin": "ai",
 				"model": "claude-opus-5-5/v1"
 			}
@@ -64,7 +64,7 @@
 				}
 			},
 			"provenance": {
-				"status": "generated",
+				"status": "approved",
 				"origin": "ai",
 				"model": "claude-opus-5-5/v1"
 			}
@@ -86,7 +86,7 @@
 				}
 			},
 			"provenance": {
-				"status": "generated",
+				"status": "approved",
 				"origin": "ai",
 				"model": "claude-opus-5-5/v1"
 			}
@@ -108,7 +108,7 @@
 				}
 			},
 			"provenance": {
-				"status": "generated",
+				"status": "approved",
 				"origin": "ai",
 				"model": "claude-opus-5-5/v1"
 			}

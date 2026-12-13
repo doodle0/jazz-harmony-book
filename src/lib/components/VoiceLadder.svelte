@@ -9,12 +9,15 @@
 		chords,
 		voicings,
 		labelOf,
-		active = -1
+		active = -1,
+		span
 	}: {
 		chords: ResolvedChord[];
 		voicings: Voicing[];
 		labelOf: (chordIndex: number, noteIndex: number) => string;
 		active?: number;
+		/** fixed pitch range (MIDI), so notes keep their height when the voicings change */
+		span?: { lo: number; hi: number };
 	} = $props();
 
 	// merge repeated chords (e.g. "IΔ9 | %") into one column
@@ -27,6 +30,7 @@
 	});
 
 	let range = $derived.by(() => {
+		if (span) return span;
 		const all = cols.flatMap((c) => voicings[c.i].notes.map((n) => n.midi));
 		return { lo: Math.min(...all) - 1, hi: Math.max(...all) + 1 };
 	});
