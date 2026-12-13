@@ -145,7 +145,7 @@ Labels setting (Settings drawer): **degrees** (default) / **note names** / **도
 - **Touch targets** at least 44 px; segmented controls instead of dropdowns where possible; sliders use large thumbs and snap to musical values.
 - **Inline listening pill** (`<Hear>`): a one-tap sound inside a sentence, for chords and short progressions that don't need a whole card.
 - **Audio unlock:** the first tap on a play control resumes the AudioContext; show a one-time "탭해서 소리 켜기" hint.
-- **Progress:** each section has a "들어봤어요" checkmark, stored in `localStorage` (wrapped in try/catch). It tracks listening only; understanding is checked by the self-check questions (§9.0). No accounts, no analytics, no server.
+- **Progress:** self-check answers (§9.0) are stored in `localStorage` (wrapped in try/catch). There is no "들어봤어요" checkmark (removed 2026-12-13, decisions). No accounts, no analytics, no server.
 - **Accessibility (basics only):** highlights use labels as well as color (chord tone / tension / avoid / character note); controls have accessible names. Full a11y work is deferred.
 
 ---
@@ -469,7 +469,6 @@ Chapters follow the book's 10-chapter layout (§1).
 - ★ **Self-check** (`<Quiz>`): 2–3 questions per chapter with hidden answers.
   - Question kinds: multiple choice, "이건 무슨 장치?" (plays a `<Hear>` or DeviceAB example; the reader names the device), and "reveal the reading" (a progression whose numerals are hidden until tapped).
   - Answers explain, with a link back to the section.
-  - Tracked separately from "들어봤어요".
 - ✦★ **Hear It in the Wild:**
   - For the current device (e.g. backdoor), a carousel of 3–6 tune excerpts mined from the corpus (§8.4).
   - Each card shows the tune's style and era; tap to play the 2–4 bars in that tune's own groove and usual key.
@@ -501,7 +500,7 @@ Chapters follow the book's 10-chapter layout (§1).
   - Lines on the piano connect each voice to the next, showing that every voice moves by step.
   - "정석 ♭9 vs ♮9" toggle on minor iiø7.
 - **Guide-tone line:** plays only 3rds and 7ths over a bass line, then adds the full voicing.
-- **Self-check:** replaces the drill's 들어봤어요 check (`function:drill`), which tracks a paper exercise as listening.
+- **Self-check:** replaces the drill's old listening checkmark, which tracked a paper exercise as listening.
 
 ### Ch.2 Modes and chord-scale
 - 📝 **Order and wording:** move the 5도권 paragraph above the Mode Brightness Slider, which uses the circle; say "이웃한 모드끼리는 음 하나만 다르다" once; fix the bullet that mixes directions (Ionian → Lydian raises 4, Ionian → Mixolydian lowers 7).

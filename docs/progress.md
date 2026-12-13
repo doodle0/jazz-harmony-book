@@ -26,7 +26,7 @@ The plan's catalog uses the book's 10 chapters: Tonicization meter and the ear t
 | Widget | Status | Notes |
 |---|---|---|
 | Hear It in the Wild | ⬜ | Needs tune data (phase 4) |
-| ★ Self-check (`<Quiz>`) | ✅ | Ch.1–7, 3 questions each: multiple choice, "이건 무슨 장치?" with a hidden-chord sound, and reveal. First tries stored locally, separate from 들어봤어요 |
+| ★ Self-check (`<Quiz>`) | ✅ | Ch.1–7, 3 questions each: multiple choice, "이건 무슨 장치?" with a hidden-chord sound, and reveal. First tries stored locally |
 | Voicing Gallery | ⬜ | |
 | Chord Characters | ⬜ | |
 | ★ Same Song, Any Key | ✅ | 5 examples |
@@ -84,7 +84,7 @@ Extra (not in the plan's catalog): `DeviceAB`, an A/B/C demo used for 11 devices
 - ⬜ Coverage report script (concept × style buckets)
 - ⬜ Melody support (`MelodyExcerpt`) and the rights check
 - ⬜ Staff view (VexFlow)
-- ⬜ Per-section "들어봤어요" checkmarks; there is only one per chapter so far
+- ✅ "들어봤어요" checkmarks removed (2026-12-13): the end-of-chapter button and the ✓ count on the home page are gone; self-check answers are the only stored progress
 - 🟡 Listening review: on the fly by the author (decisions). The ballad groove has had a pass, and the `same-song` set (5 examples) is reviewed and marked `approved` (2026-12-12; the author changed bar 8 of the F blues to `iiø7/ii V7/ii`).
 - 🟡 Pedagogical content audit: written (`docs/reviews/2026-10-15-content-audit.md`) and accepted by the author. Its rules are plan §6.1; its ch.1–7 fixes are applied (see "Content pass")
 

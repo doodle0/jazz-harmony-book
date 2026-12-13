@@ -1,7 +1,6 @@
 <script>
 	import DominantPalette from '#lib/widgets/DominantPalette.svelte';
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import ScaleChooser from '#lib/widgets/ScaleChooser.svelte';
 	import ThreeMinors from '#lib/widgets/ThreeMinors.svelte';
@@ -107,5 +106,3 @@
 <ScaleChooser />
 
 <Quiz id="minor-dominant" />
-
-<Heard id="minor-dominant:chapter" />

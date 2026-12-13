@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { CHAPTERS } from '#lib/chapters.ts';
-	import { progress } from '#lib/stores/progress.svelte.ts';
 	import { t } from '#lib/messages/index.ts';
 	import { ArrowRight } from '@lucide/svelte';
 </script>
@@ -49,7 +48,6 @@
 <h2 class="mb-4 font-display text-2xl">오늘의 셋리스트</h2>
 <ol class="space-y-4">
 	{#each CHAPTERS as c, i (c.slug)}
-		{@const heard = progress.count(c.slug + ':')}
 		<li>
 			<a
 				href={resolve('/[chapter]', { chapter: c.slug })}
@@ -63,9 +61,6 @@
 					<span class="block font-bold leading-snug">{c.emoji} {c.short}</span>
 					<span class="block text-sm text-ink-soft">{c.blurb}</span>
 				</span>
-				{#if heard}
-					<span class="self-center pr-3 text-sm font-bold text-teal" title={t('heard.label')}>✓{heard}</span>
-				{/if}
 			</a>
 		</li>
 	{/each}

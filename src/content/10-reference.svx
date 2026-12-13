@@ -1,6 +1,5 @@
 <script>
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 </script>
 
 ## 이것만은 기억하자
@@ -57,5 +56,3 @@
 - Martin Rohrmeier, "The Syntax of Jazz Harmony: Diatonic Tonality, Phrase Structure, and Form," *Music Theory and Analysis* 7(1), 2020
 - *Barry Harris Videos* (YouTube): 6th 디미니시드 체계와 "코드 하나는 몇 개의 키에 들어 있나"를 다룬 수업 녹화본
 - Louie Zong, *Chord Personalities* (YouTube): 각 로마 숫자가 무슨 일을 하는지 재미있게 느껴 볼 수 있는 영상
-
-<Heard id="reference:chapter" />

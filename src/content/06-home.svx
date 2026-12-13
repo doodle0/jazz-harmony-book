@@ -1,7 +1,6 @@
 <script>
 	import DeviceAB from '#lib/widgets/DeviceAB.svelte';
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import HomeJourney from '#lib/widgets/HomeJourney.svelte';
 	import HomeTone from '#lib/widgets/HomeTone.svelte';
@@ -129,5 +128,3 @@ ii-V-I이 앞문이라면 **iv-7 – ♭VII7 – I** 은 뒷문입니다. 다른
 여기까지 배운 것으로 스탠다드의 약 90%를 "정식으로 이해할 수" 있습니다. 확인해 보려면 *Just Friends*를 분석해 보세요: ii-V를 모두 찾고, 각각이 어디로 해결되는지(세컨더리? 위종지? 백도어?), 어디서 트라이톤 대체와 반음 하행 ii-V가 나오는지 표시하면 됩니다. 다음 장은 집을 맴돌지 않는 음악, 모달 재즈입니다.
 
 <Quiz id="home" />
-
-<Heard id="home:chapter" />

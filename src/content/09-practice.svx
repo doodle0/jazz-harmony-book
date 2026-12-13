@@ -1,5 +1,4 @@
 <script>
-	import Heard from '#lib/components/Heard.svelte';
 </script>
 
 ## 모두 (매일 20분)
@@ -32,5 +31,3 @@
 
 ## 마음가짐
 이론은 연주자들이 하는 것을 설명할 뿐, 법을 만들지 않습니다. 이 체계들은 이해하고 기억하기 위해 쓰고, 모든 음과 코드는 **귀로** 판단하세요. "기피음"이 좋다면 치세요.
-
-<Heard id="practice:chapter" />

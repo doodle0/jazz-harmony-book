@@ -1,6 +1,5 @@
 <script>
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import DownbeatAligner from '#lib/widgets/DownbeatAligner.svelte';
 	import OneBeatEarly from '#lib/widgets/OneBeatEarly.svelte';
@@ -67,6 +66,3 @@
 - ✍️ **작곡·편곡:** 색소폰·브라스 솔리를 6th 디미니시드 드랍 2로 화성화하면 즉시 스윙 시대의 질감이 납니다. 마이너 곡에서 종지 지점에 비밥 **멜로딕** 마이너로 바꾸면 특히 빅밴드다운 색채가 납니다.
 
 <Quiz id="bebop" />
-
-
-<Heard id="bebop:chapter" />

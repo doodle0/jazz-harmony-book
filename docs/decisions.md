@@ -41,6 +41,7 @@ The author's rulings on the book. These override the plan (`docs/plan.md`) where
 - The "jazz club poster" look: warm cream paper, bold Blue Note-ish blocks (mustard, tomato, teal, ink), chunky rounded cards with hard offset shadows; dark mode is a smoky club. Playful, never flat, corporate or technical. (2026-10-13)
 - Pick a card by its teaching purpose, not by how many progressions it holds. `DeviceAB` is for A/B: one change, hear the difference. `ListenCard` is for hearing forms side by side with the chords in view (ch.1 major vs minor ii-V). A custom widget is justified when the interaction itself teaches, like the hold button and tritone keys in Why V7 pulls. The inline `<Hear>` pill can look like an aside, so a card is used where the sound is central. (2026-12-12)
 - 🎲 다른 예시 means literally another example: it always moves to the next one in order and wraps to the first. It is not a style switch. Examples that are lessons of their own (the Home Journey trips: classical cadence, jazz ii-V-I, jazz turnaround) are shown as tabs so none reads as secondary; within a tab, 🎲 다른 예시 gives the same trip in other styles. (2026-12-12)
+- No "들어봤어요" checkmark: the button at the end of each chapter and the ✓ count on the home page are removed. (2026-12-13)
 - A/B cards (`DeviceAB`) open on version A unless the page sets `start`. The ch.5 device cards set `start="B"`, so they open on the device; the others, ch.1 included, open on A. (2026-12-12)
 
 ## Copyright

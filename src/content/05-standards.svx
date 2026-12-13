@@ -1,7 +1,6 @@
 <script>
 	import DeviceAB from '#lib/widgets/DeviceAB.svelte';
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 </script>
 
@@ -182,5 +181,3 @@ iii – VI7 – ii – V의 VI7은 V7/ii이므로, 그 대체인 **♭III7**(= s
 여기까지의 진행은 모두 결국 **집(I)** 으로 돌아옵니다. 다음 장에서는 집이 바뀌거나, 다른 문으로 들어가거나, 집의 분위기가 바뀌는 경우를 봅니다.
 
 <Quiz id="standards" />
-
-<Heard id="standards:chapter" />

@@ -2,7 +2,6 @@
 	import Hear from '#lib/widgets/Hear.svelte';
 	import DeviceAB from '#lib/widgets/DeviceAB.svelte';
 	import ListenCard from '#lib/widgets/ListenCard.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import HomeJourney from '#lib/widgets/HomeJourney.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import IIVIExplorer from '#lib/widgets/IIVIExplorer.svelte';
@@ -106,6 +105,3 @@ ii와 V에 더하는 음은 **C 하모닉 마이너**에서 가져옵니다(그�
 **직접 해 보기:** 아무 리드시트나 골라 모든 ii-V에 박스를 치세요. 상당수가 I로 해결되지 않을 겁니다. 그것들이 §5–6의 주제입니다.
 
 <Quiz id="function" />
-
-
-<Heard id="function:chapter" />

@@ -1,6 +1,5 @@
 <script>
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import DeviceAB from '#lib/widgets/DeviceAB.svelte';
 	import ModalPlaningPad from '#lib/widgets/ModalPlaningPad.svelte';
@@ -61,5 +60,3 @@
 - ✍️ **작곡·편곡:** 느리게 움직이는 sus나 마이너 코드, 평행 이동, 모드의 특징음(도리안은 ♮6, 리디안은 ♯4)에 기대는 멜로디로 모달 곡을 만드세요. *Maiden Voyage*를 보세요: sus 코드 시퀀스, 평행한 모양, 각 코드의 특정 음도에 머무는 멜로디.
 
 <Quiz id="modal" />
-
-<Heard id="modal:chapter" />

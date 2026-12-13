@@ -32,7 +32,6 @@
 	"voicing.rootless": "근음 없는 A·B",
 	"voicing.shell": "셸",
 	"voicing.close": "기본형",
-	"heard.label": "들어봤어요",
 	"search.placeholder": "개념, 코드, 곡 이름…",
 	"search.empty": "결과가 없어요",
 	"search.devOnly": "검색은 빌드된 사이트에서 동작해요 (pnpm build && pnpm serve)",

@@ -1,6 +1,5 @@
 <script>
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 	import Quiz from '#lib/components/Quiz.svelte';
 	import ModeBrightness from '#lib/widgets/ModeBrightness.svelte';
 	import RubTest from '#lib/widgets/RubTest.svelte';
@@ -112,5 +111,3 @@ G 마이너의 *Autumn Leaves*. 스케일을 고를 때는 **나란한조 B♭ �
 **드릴:** 코드 하나를 누르고(또는 루프를 걸고) 그 위에서 각 스케일 음을 노래하거나 쳐 보면서 긴장도를 평가하세요. Δ7, 7, -7에 대해 결과를 예측할 수 있을 때까지 반복하세요.
 
 <Quiz id="modes" />
-
-<Heard id="modes:chapter" />

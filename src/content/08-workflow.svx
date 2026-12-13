@@ -1,6 +1,5 @@
 <script>
 	import Hear from '#lib/widgets/Hear.svelte';
-	import Heard from '#lib/components/Heard.svelte';
 </script>
 
 ## 곡 분석하기 (단계별)
@@ -61,5 +60,3 @@
 - 모든 기법을 한꺼번에 쓰지 말고 **대표 장치 한두 개**를 고른다 (♭III로의 으뜸음화, 반음 하행 ii-V 사슬, 백도어 엔딩).
 - 반주 없이도 화성이 드러나도록 가이드톤에 맞춰 멜로디를 쓴다.
 - 하드밥은 으뜸음화와 정직한 ii-V 변형의 보고다: 단단하고, 논리적이고, 노래하기 좋다.
-
-<Heard id="workflow:chapter" />

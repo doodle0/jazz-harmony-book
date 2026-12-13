@@ -61,7 +61,7 @@
 	kicker="키 바꿔 듣기"
 	color="var(--mustard)"
 	example={ex}
-	summary="키를 바꾸면 알파벳 코드명은 전부 바뀌지만, 아래의 로마 숫자는 그대로입니다. 귀가 알아듣는 건 로마 숫자 쪽이에요."
+	summary="키를 바꾸면 알파벳 코드명은 전부 바뀌지만, 아래의 로마 숫자는 그대로입니다. 키가 바뀌어도 같은 곡으로 인식하는 이유도 귀가 알아듣는 게 로마 숫자 쪽이기 때문이에요."
 >
 	<div class="mb-3 flex flex-wrap items-center gap-2">
 		<span class="text-sm font-bold text-ink-soft">키</span>
